@@ -9,5 +9,6 @@ Route::get('/', function () {
 
 
 Route::get("/api/tweets", function (){
-    return Tweet::latest()->with("user:id,name,username,avatar")->get();
+    sleep(2);
+    return Tweet::latest()->with("user:id,name,username,avatar")->paginate(10);
 });
