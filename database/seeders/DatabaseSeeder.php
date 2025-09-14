@@ -22,5 +22,13 @@ class DatabaseSeeder extends Seeder
         // ]);
         Tweet::truncate();
         Tweet::factory(30)->create();
+
+        // create 30 more tweets of even userids
+        for($i = 1; $i < 31; $i++)
+        {
+            if($i % 2 == 0){
+                Tweet::factory(30)->create(["user_id" => $i]);
+            }
+        }
     }
 }
