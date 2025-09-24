@@ -30,5 +30,7 @@ class DatabaseSeeder extends Seeder
                 Tweet::factory(30)->create(["user_id" => $i]);
             }
         }
+
+        User::factory()->create(["name" => "Furrukh", "email" => "furrukhjamal@yahoo.com"]);
     }
 }
