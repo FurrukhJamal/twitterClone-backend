@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('email')->unique();
             $table->string("username")->unique();
-            $table->string("avatar");
+            $table->string("avatar")->default("https://www.gravatar.com/avatar/?d=mp");
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();

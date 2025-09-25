@@ -57,6 +57,25 @@ Route::post('/logout', function (Request $request) {
     return response()->json("logged out", 200); 
 })->middleware('auth:sanctum');
 
+Route::post("/register", function (Request $request){
+    $request->validate([
+        "name" => ["required"],
+        "email" => ["required", "email", "unique:users"],
+        "username" => ["required", "min:4", "unique:users"],
+        "password" => ["required", "min:6", "confirmed"]
+    ]);
+
+    $user = User::create([
+        "name" => $request->name,
+        "email" => $request->email,
+        "username" => $request->username,
+        "password" => Hash::make($request->password),
+        "avatar" => "https://www.gravatar.com/avatar/?d=mp"
+    ]);
+
+    return response()->json($user, 201);
+});
+
 //for testing sanctum token route
 Route::get('/user', function (Request $request) {
     return $request->user();
