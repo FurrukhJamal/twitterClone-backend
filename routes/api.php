@@ -1,24 +1,39 @@
-<?php 
+<?php
+
+use App\Models\Follow;
 use App\Models\Tweet;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\ValidationException;
 
-Route::get('/tweets', function () {
+Route::get('/tweetsall', function () {
     sleep(2);
     return Tweet::latest()->with('user:id,name,username,avatar,profileInfo,location,created_at')->paginate(10);
 });
 
-Route::post('/newtweet', function (Request $request) {
+
+Route::middleware("auth:sanctum")->get('/tweets', function () {
+    $user = User::find(2);
+    $followings = Auth::user()->follows->pluck("id");
+    
+    return Tweet::latest()
+                    ->with('user:id,name,username,avatar,profileInfo,location,created_at')
+                    ->whereIn("user_id", $followings)
+                    ->paginate(10);
+});
+
+Route::middleware('auth:sanctum')->post('/newtweet', function (Request $request) {
     sleep(2);
     $request->validate([
-        "body" => ["required"]
+        "body" => ["required"],
+        // "user_id" => ["required"]
     ]);
 
     return Tweet::create([
-        "user_id" => 3,
+        "user_id" => Auth::id(),
         "body" => $request->body,
     ]);
 });
@@ -72,6 +87,9 @@ Route::post("/register", function (Request $request){
         "password" => Hash::make($request->password),
         "avatar" => "https://www.gravatar.com/avatar/?d=mp"
     ]);
+
+    //make the user follow himself so that their tweets appear on their homepage
+    Follow::create(["user_id" => $user->id, "following_user_id" => $user->id]); 
 
     return response()->json($user, 201);
 });

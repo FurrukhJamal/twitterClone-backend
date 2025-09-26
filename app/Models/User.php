@@ -23,7 +23,8 @@ class User extends Authenticatable
         'email',
         'password',
         "username",
-        "avatar"
+        "avatar",
+        "location"
     ];
 
     /**
@@ -51,5 +52,15 @@ class User extends Authenticatable
 
     public function tweets(){
         return $this->hasMany(Tweet::class);
+    }
+
+    /**IN belongToMany the fourth arugment is the column you want to fetch all the users from,
+     *  where users id is mentioned in the 3rd argument  */
+    public function followers(){
+        return $this->belongsToMany(User::class, "follows", "following_user_id", "user_id");
+    }
+
+    public function follows(){
+        return $this->belongsToMany(User::class, "follows", "user_id", "following_user_id");
     }
 }
