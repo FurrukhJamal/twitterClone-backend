@@ -155,6 +155,10 @@ Route::middleware("auth:sanctum")->get("/isfollowing/{user}", function (User $us
     //     ])->exists(),
     //     "whats rtuened" => auth()->user()->isFollowingUser($user)
     // ];
-    return ["isFollowing" => auth()->user()->isFollowingUser($user)];
+    return [
+        "isFollowing" => auth()->user()->isFollowingUser($user),
+        "followingCount" => $user->follows->count() - 1, //minus 1 cuz user follows himseilf too
+        "followersCount" => $user->followers->count() - 1,
+    ];
     
 });
