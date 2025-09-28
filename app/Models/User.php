@@ -63,4 +63,22 @@ class User extends Authenticatable
     public function follows(){
         return $this->belongsToMany(User::class, "follows", "user_id", "following_user_id");
     }
+
+    public function isFollowingUser(User $user){
+        return Follow::where(["user_id" => $this->id, "following_user_id" => $user->id])->exists();
+    }
+
+    public function followUser(User $user){
+        $exists = Follow::where(["user_id" => $this->id, "following_user_id" => $user->id])->exists();
+        if($exists == false){
+            Follow::create(["user_id" => $this->id, "following_user_id" => $user->id]);
+        }
+    }
+
+    public function unFollowUser(User $user){
+        $exists = Follow::where(["user_id" => $this->id, "following_user_id" => $user->id])->exists();
+        if($exists == true){
+            Follow::where(["user_id" => $this->id, "following_user_id" => $user->id])->delete();
+        }
+    }
 }
