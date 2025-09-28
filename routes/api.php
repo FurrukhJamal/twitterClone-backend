@@ -162,3 +162,13 @@ Route::middleware("auth:sanctum")->get("/isfollowing/{user}", function (User $us
     ];
     
 });
+
+Route::middleware('auth:sanctum')->delete('/deletetweet/{tweet}', function (Tweet $tweet) {
+    if($tweet->user->id == Auth::id()){
+        $tweet->delete();
+        return ["deleted" => true];
+    }
+    
+    abort(403);
+});
+
