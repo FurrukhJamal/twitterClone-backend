@@ -34,13 +34,15 @@ class DatabaseSeeder extends Seeder
         //     }
         // }
 
-        User::factory()->create([
+        $me = User::factory()->create([
             "name" => "Furrukh", 
             "email" => "furrukh@example.com", 
             "avatar" => "https://www.gravatar.com/avatar/?d=mp",
             "username" => "furrukh",
             "location" => "Karachi, Pakistan"
         ]);
+        //this $me user follows himself to have his tweets displayed in his feed
+        Follow::create(["user_id" => $me->id, "following_user_id" => $me->id]);
 
         //99 more users
         for($i = 2; $i <= 100; $i++){
