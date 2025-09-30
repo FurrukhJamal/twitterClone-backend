@@ -7,10 +7,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 
 Route::get('/tweetsall', function () {
-    sleep(2);
+    // sleep(2);
     return Tweet::latest()
             ->with('user:id,name,username,avatar,profileInfo,location,created_at')
             ->paginate(10);
@@ -58,7 +59,7 @@ Route::middleware("auth:sanctum")->get('/tweets', function () {
 });
 
 Route::middleware('auth:sanctum')->post('/newtweet', function (Request $request) {
-    sleep(2);
+    // sleep(2);
     $request->validate([
         "body" => ["required"],
         // "user_id" => ["required"]
@@ -170,5 +171,25 @@ Route::middleware('auth:sanctum')->delete('/deletetweet/{tweet}', function (Twee
     }
     
     abort(403);
+});
+
+Route::middleware("auth:sanctum")->post("/uploadprofileimage", function (Request $request){
+    $user = Auth::user();
+    try {
+        //first delete the existing profile pic if there is any
+        Storage::disk('cloudinary')->delete($user->avatar);    
+
+        
+        $path = Storage::disk("cloudinary")->putFileAs("twitter/usersProfilePic", $request->file("profileImage"), Auth::id().".jpeg");
+        $url  = Storage::disk("cloudinary")->url($path);
+        
+        // $user = User::where(["id" => $user->id])->update(["avatar" => $path]);
+        $user->update(["avatar" => $url]);
+        
+        return["user" => $user];    
+    } catch (\Throwable $th) {
+        return["user" => $user]; 
+    }
+    
 });
 
