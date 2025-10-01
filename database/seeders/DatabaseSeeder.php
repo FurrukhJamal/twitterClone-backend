@@ -46,13 +46,14 @@ class DatabaseSeeder extends Seeder
 
         //99 more users
         for($i = 2; $i <= 100; $i++){
-            User::factory()->create(["name" => "Person " . "{$i}"]);
+            // User::factory()->create(["name" => "Person " . "{$i}"]);
+            User::factory()->create();
         }
         
         //first 20 users from id 2 to 22 follow each other
         for($i = 2 ; $i <= 20; $i++){
             //create one tweet for this user
-            Tweet::factory(1)->create(["user_id" => $i]);
+            Tweet::factory(30)->create(["user_id" => $i]);
             for($j = 2; $j <= 20; $j++){
                 Follow::create(["user_id" => $i, "following_user_id" => $j]);
             }
@@ -61,7 +62,7 @@ class DatabaseSeeder extends Seeder
         // creating the similar relationships for the rest
         for($i = 21 ; $i <= 40; $i++){
             //create one tweet for this user
-            Tweet::factory(1)->create(["user_id" => $i]);
+            Tweet::factory(20)->create(["user_id" => $i]);
             for($j = 21; $j <= 40; $j++){
                 Follow::create(["user_id" => $i, "following_user_id" => $j]);
             }
@@ -69,7 +70,7 @@ class DatabaseSeeder extends Seeder
 
         for($i = 41 ; $i <= 60; $i++){
             //create one tweet for this user
-            Tweet::factory(1)->create(["user_id" => $i]);
+            Tweet::factory(20)->create(["user_id" => $i]);
             for($j = 41; $j <= 60; $j++){
                 Follow::create(["user_id" => $i, "following_user_id" => $j]);
             }
@@ -77,7 +78,7 @@ class DatabaseSeeder extends Seeder
 
         for($i = 61 ; $i <= 80; $i++){
             //create one tweet for this user
-            Tweet::factory(1)->create(["user_id" => $i]);
+            Tweet::factory(20)->create(["user_id" => $i]);
             for($j = 61; $j <= 80; $j++){
                 Follow::create(["user_id" => $i, "following_user_id" => $j]);
             }
@@ -85,7 +86,7 @@ class DatabaseSeeder extends Seeder
 
         for($i = 81 ; $i <= 100; $i++){
             //create one tweet for this user
-            Tweet::factory(1)->create(["user_id" => $i]);
+            Tweet::factory(20)->create(["user_id" => $i]);
             for($j = 81; $j <= 100; $j++){
                 Follow::create(["user_id" => $i, "following_user_id" => $j]);
             }
