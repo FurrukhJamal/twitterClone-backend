@@ -37,21 +37,6 @@ Route::middleware("auth:sanctum")->get('/tweets', function () {
     $user = User::find(2);
     $followings = Auth::user()->follows->pluck("id");
     
-    /*returning the number of followers each user has to using the through method and subtrating 1 as 
-    everyuser follows themselves too*/
-    // return Tweet::latest()
-    //                 ->with('user:id,name,username,avatar,profileInfo,location,created_at', 
-    //                         "user.follows",
-    //                         "user.followers"
-    //                 )
-    //                 ->whereIn("user_id", $followings)
-    //                 ->paginate(10)
-    //                 ->through(function($tweet){
-    //                     $tweet->user->followingsCount = $tweet->user->follows->count() - 1;
-    //                     $tweet->user->followersCount = $tweet->user->followers->count() - 1;
-    //                     return $tweet;
-    //                 });
-
     return Tweet::latest()
                     ->with('user:id,name,username,avatar,profileInfo,location,created_at')
                     ->whereIn("user_id", $followings)
@@ -146,16 +131,6 @@ Route::middleware("auth:sanctum")->post("/unfollow/{user}", function (User $user
 });
 
 Route::middleware("auth:sanctum")->get("/isfollowing/{user}", function (User $user){
-    // return $user;
-    // return [
-    //     "auth_id" => auth()->id(),
-    //     "route_user_id" => $user->id,
-    //     "db_check" => Follow::where([
-    //         "user_id" => auth()->id(),
-    //         "following_user_id" => $user->id
-    //     ])->exists(),
-    //     "whats rtuened" => auth()->user()->isFollowingUser($user)
-    // ];
     return [
         "isFollowing" => auth()->user()->isFollowingUser($user),
         "followingCount" => $user->follows->count() - 1, //minus 1 cuz user follows himseilf too
